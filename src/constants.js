@@ -254,7 +254,7 @@ export const SkillsInfo = [
         "Resend",
         "Gemini AI",
       ],
-      github: "https://github.com/Udayan-Mal/finora-ai",
+  github: "https://github.com/udayan-mal/finora-ai",
       webapp: "https://finora-ai-two.vercel.app/",
     },
 
@@ -276,7 +276,7 @@ export const SkillsInfo = [
         "Kinde Auth",
         "Gemini AI",
       ],
-      github: "https://github.com/Udayan-Mal/ai-resume-builder",
+  github: "https://github.com/udayan-mal/ai-resume-builder",
       webapp: "https://ai-resume-builder-lovat.vercel.app/",
     },
 
@@ -296,7 +296,7 @@ export const SkillsInfo = [
         "Cloudinary",
         "Tailwind CSS",
       ],
-      github: "https://github.com/Udayan-Mal/QuickCart",
+  github: "https://github.com/udayan-mal/QuickCart",
       webapp: "https://quick-cart-rose.vercel.app/",
     },
 
@@ -308,7 +308,7 @@ export const SkillsInfo = [
   "Explore trending movies, search any title, and open a clear detail view powered by TMDb. Cinephile saves trending searches with Appwrite and keeps the UI fast and responsive on every device.",
       image: cinephileLogo,
       tags: ["React JS", "Tailwind CSS", "Vite", "Appwrite", "TMDb API"],
-      github: "https://github.com/Udayan-Mal/Cinephile",
+  github: "https://github.com/udayan-mal/Cinephile",
       webapp: "https://cinephile-virid.vercel.app/",
     },
 
@@ -320,7 +320,7 @@ export const SkillsInfo = [
         "A visually rich landing page with smooth scroll effects, micro‑interactions, and a responsive layout. It’s a focused demo of modern animation patterns using GSAP and Framer while keeping the code modular and clean.",
       image: nexoraLogo,
       tags: ["React JS", "Vite", "Tailwind CSS", "GSAP", "Framer Motion"],
-      github: "https://github.com/Udayan-Mal/Nexora",
+  github: "https://github.com/udayan-mal/Nexora",
       webapp: "https://nexora-kappa.vercel.app/",
     },
 
@@ -332,7 +332,7 @@ export const SkillsInfo = [
         "Type a city and get the current conditions at a glance: temperature, humidity, min/max, feels like, and a brief summary with an icon. It’s a small, fast Vite app that uses the OpenWeatherMap API.",
       image: weatherAppLogo,
       tags: ["JavaScript", "Vite", "HTML", "CSS", "OpenWeatherMap API"],
-      github: "https://github.com/Udayan-Mal/Weather-App",
+  github: "https://github.com/udayan-mal/Weather-App",
       webapp: "https://weather-app-theta-three-87.vercel.app/",
     },
 

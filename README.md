@@ -26,8 +26,8 @@ A sleek, responsive, and fully customizable **animated portfolio website** built
 ### 1. Clone the Repo
 
 ```bash
-git clone https://github.com/Udayan-Mal/udayan-mal-portfolio.git
-cd udayan-mal-portfolio
+git clone https://github.com/udayan-mal/portfolio.git
+cd portfolio
 ````
 
 ### 2. Install Dependencies
