@@ -4,8 +4,9 @@ import Tilt from 'react-parallax-tilt';
 import profileImage from '../../assets/profile2.png';
 
 const About = () => {
-  const driveFileId = '1-Ism2IlLM18nREwW2uCMTbTcQx8pbS0i';
-  const viewUrl = `https://drive.google.com/file/d/${driveFileId}/view`;
+  // Updated resume link
+  const driveFileId = '18dgI2B5N0n6_7mij-1do-mAmiv4R_MPp';
+  const viewUrl = `https://drive.google.com/file/d/${driveFileId}/view?usp=sharing`;
   const downloadUrl = `https://drive.google.com/uc?export=download&id=${driveFileId}`;
 
   return (
