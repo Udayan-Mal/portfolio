@@ -4,7 +4,13 @@ This is the code for my developer portfolio. I built it to introduce myself, hig
 
 ## Live Site
 
-https://udayanmal.vercel.app/
+[Live Production Site](https://udayanmal.vercel.app)
+
+Deployment: Vercel (auto builds from `main`).  
+Bundle: Vite build output in `dist/` served as static assets.  
+Purpose: Public showcase for projects, roles, and quick resume access.
+
+> If the site looks outdated, pull the repo and check the latest commits— I deploy frequently while iterating.
 
 ## Tech Stack
 
