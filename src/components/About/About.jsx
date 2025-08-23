@@ -46,10 +46,13 @@ const About = () => {
           </h3>
           {/* About Me Paragraph */}
           <p className="text-base sm:text-lg md:text-lg text-gray-400 mb-10 mt-8 leading-relaxed">
-          I’m a final-year Computer Science student at Guru Nanak Institute of Technology, exploring tech through hands-on projects, open-source contributions, and internships. I enjoy building things that solve real problems — from full-stack apps with Next.js and MongoDB to AI-powered tools like a smart resume builder.
+          I'm a final-year Computer Science student at Guru Nanak Institute of Technology, exploring tech through hands-on projects, open-source contributions, and internships. I thrive on turning complex problems into elegant, user-friendly solutions and have built AI-powered tools like a finance tracker that simplifies budgeting and a resume builder that saves hours of work.
 
-I’ve contributed to open source during GirlScript Summer of Code, represented IIT Bombay’s Mood Indigo and IIT Delhi’s Rendezvous on campus, and published research on Ant Colony Optimization. I was also a finalist at the Smart Bengal Hackathon 2024.
-I thrive in collaborative environments, love learning new technologies, and am eager to make a positive impact in the tech industry.
+My passion extends beyond code to connecting with people and building communities. I've represented premier fests like IIT Bombay’s Mood Indigo and IIT Delhi’s Rendezvous as a campus ambassador, honing my skills in leadership and collaborative outreach.
+
+I further challenge myself by contributing to open source with GirlScript Summer of Code, publishing research on Ant Colony Optimization, and competing as a finalist at the Smart Bengal Hackathon 2024.
+
+I'm not just looking for a job; I'm seeking a team where I can learn, grow, and build technology that creates a real impact.
 
           </p>
           {/* Resume Buttons */}
