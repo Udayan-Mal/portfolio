@@ -4,7 +4,7 @@ This is the code for my developer portfolio. I built it to introduce myself, hig
 
 ## Live Site
 
-Deployed on Vercel. (Update this with the final URL if it changes.)
+https://udayanmal.vercel.app/
 
 ## Tech Stack
 
@@ -70,7 +70,14 @@ npm run build
 
 ## Why I Built It
 
-I wanted a space I control instead of scattered links. Keeping everything in React with small, readable components makes updates quick (new project, new experience, etc.). Tailwind keeps styling friction low.
+I wanted one clean place that actually reflects what I’m doing right now instead of sending people a bunch of separate links (GitHub repo list, resume PDF, social profiles, etc.). Building it myself lets me:
+
+- Update a project or experience in a minute (just edit `constants.js`).
+- Practice the stack I use most (React, Tailwind, modern tooling) on something real.
+- Show more context than a resume line can (tech used, links, visuals).
+- Keep the design lightweight, fast, and easy to extend later (blog, dark mode tweaks, more AI projects… whatever comes next).
+
+I kept the code structure very simple: clear folders, small components, and all data grouped. That makes it easy for future me to maintain and for anyone reading the code to understand it quickly.
 
 ## License / Use
 
