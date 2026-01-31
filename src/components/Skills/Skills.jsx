@@ -1,7 +1,13 @@
 // src/components/Skills/Skills.jsx
+import { lazy, Suspense } from "react";
 import { SkillsInfo } from "../../constants";
 import Tilt from "react-parallax-tilt";
 import { useTheme } from "../../context/ThemeContext";
+
+// Lazy load 3D component
+const SkillsBackground3D = lazy(() => 
+  import('../3D/SectionBackgrounds').then(module => ({ default: module.SkillsBackground3D }))
+);
 
 const Skills = () => {
   const { isDark } = useTheme();
@@ -9,8 +15,12 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className={`py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[20vw] font-sans clip-path-custom ${isDark ? 'bg-skills-gradient' : 'bg-skills-gradient-light'}`}
+      className={`relative py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[20vw] font-sans clip-path-custom overflow-hidden ${isDark ? 'bg-skills-gradient' : 'bg-skills-gradient-light'}`}
     >
+      {/* 3D Background */}
+      <Suspense fallback={null}>
+        <SkillsBackground3D />
+      </Suspense>
       {/* Section Title */}
       <div className="text-center mb-8">
         <h2 className={`text-3xl sm:text-4xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>SKILLS</h2>

@@ -1,8 +1,13 @@
-import { useRef, useState } from "react";
+import { useRef, useState, lazy, Suspense } from "react";
 import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useTheme } from "../../context/ThemeContext";
+
+// Lazy load 3D component
+const ContactBackground3D = lazy(() => 
+  import('../3D/SectionBackgrounds').then(module => ({ default: module.ContactBackground3D }))
+);
 
 const Contact = () => {
   const form = useRef();
@@ -53,8 +58,13 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="flex flex-col items-center justify-center py-24 px-[12vw] md:px-[7vw] lg:px-[20vw]"
+      className="relative flex flex-col items-center justify-center py-24 px-[12vw] md:px-[7vw] lg:px-[20vw] overflow-hidden"
     >
+      {/* 3D Background */}
+      <Suspense fallback={null}>
+        <ContactBackground3D />
+      </Suspense>
+      
       {/* Toast Container */}
       <ToastContainer />
 

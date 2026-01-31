@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import Navbar from "./components/Navbar/Navbar";
 import About from "./components/About/About";
 import Skills from "./components/Skills/Skills";
@@ -9,11 +10,20 @@ import Footer from "./components/Footer/Footer";
 import BlurBlob from './components/BlurBlob';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 
+// Lazy load 3D components for better performance
+const HeroScene = lazy(() => import('./components/3D/HeroScene'));
+const AnimatedBackground = lazy(() => import('./components/3D/AnimatedBackground'));
+
 const AppContent = () => {
   const { isDark } = useTheme();
   
   return (
     <div className={`min-h-screen transition-colors duration-300 ${isDark ? 'bg-[#050414]' : 'bg-[#f8fafc]'}`}>
+      {/* 3D Animated Background */}
+      <Suspense fallback={null}>
+        <AnimatedBackground />
+      </Suspense>
+      
       <BlurBlob position={{ top: '35%', left: '20%' }} size={{ width: '30%', height: '40%' }} />
 
       <div 
@@ -27,7 +37,15 @@ const AppContent = () => {
       
       <div className="relative pt-20">
         <Navbar />
-        <About />
+        
+        {/* Hero Section with 3D Scene */}
+        <div className="relative">
+          <Suspense fallback={null}>
+            <HeroScene />
+          </Suspense>
+          <About />
+        </div>
+        
         <Skills />
         <Experience />
         <Work />
