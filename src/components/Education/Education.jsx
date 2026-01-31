@@ -1,25 +1,27 @@
-import React from "react";
 import { education } from "../../constants"; // Import the education data
+import { useTheme } from "../../context/ThemeContext";
 
 const Education = () => {
+  const { isDark } = useTheme();
+  
   return (
     <section
       id="education"
-      className="py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[16vw] font-sans bg-skills-gradient clip-path-custom-3"
+      className={`py-24 pb-24 px-[12vw] md:px-[7vw] lg:px-[16vw] font-sans clip-path-custom-3 ${isDark ? 'bg-skills-gradient' : 'bg-skills-gradient-light'}`}
     >
       {/* Section Title */}
       <div className="text-center mb-16">
-        <h2 className="text-4xl font-bold text-white">EDUCATION</h2>
+        <h2 className={`text-4xl font-bold ${isDark ? 'text-white' : 'text-gray-900'}`}>EDUCATION</h2>
         <div className="w-32 h-1 bg-purple-500 mx-auto mt-4"></div>
-        <p className="text-gray-400 mt-4 text-lg font-semibold">
-        My educational path has been one of growth and learning.Here are specifics about my educational background.
+        <p className={`mt-4 text-lg font-semibold ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+        My educational path has been one of growth and learning. Here are specifics about my educational background.
         </p>
       </div>
 
       {/* Education Timeline */}
       <div className="relative">
         {/* Vertical line */}
-        <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 sm:-translate-x-0 w-1 bg-white h-full"></div>
+        <div className={`absolute sm:left-1/2 left-0 transform -translate-x-1/2 sm:-translate-x-0 w-1 h-full ${isDark ? 'bg-white/30' : 'bg-gray-300'}`}></div>
 
         {/* Education Entries */}
         {education.map((edu, index) => (
@@ -30,7 +32,7 @@ const Education = () => {
             }`}
           >
             {/* Timeline Circle */}
-            <div className="absolute sm:left-1/2 left-0 transform -translate-x-1/2 bg-gray-400 border-4 border-[#8245ec] w-12 h-12 sm:w-16 sm:h-16 rounded-full flex justify-center items-center z-10">
+            <div className={`absolute sm:left-1/2 left-0 transform -translate-x-1/2 border-4 border-[#8245ec] w-12 h-12 sm:w-16 sm:h-16 rounded-full flex justify-center items-center z-10 ${isDark ? 'bg-gray-400' : 'bg-white'}`}>
               <img
                 src={edu.img}
                 alt={edu.school}
@@ -40,9 +42,11 @@ const Education = () => {
 
             {/* Content Section */}
             <div
-              className={`w-full sm:max-w-md p-4 sm:p-8 rounded-2xl shadow-2xl border border-white bg-gray-900 backdrop-blur-md shadow-[0_0_20px_1px_rgba(130,69,236,0.3)] ${
-                index % 2 === 0 ? "sm:ml-0" : "sm:mr-0"
-              } sm:ml-44 sm:mr-44 ml-8 transform transition-transform duration-300 hover:scale-105`}
+              className={`w-full sm:max-w-md p-4 sm:p-8 rounded-2xl border backdrop-blur-md transition-all duration-300 hover:scale-105 ${
+                isDark 
+                  ? 'border-white/20 bg-gray-900 shadow-[0_0_20px_1px_rgba(130,69,236,0.3)]' 
+                  : 'border-gray-200 bg-white/90 shadow-lg'
+              } ${index % 2 === 0 ? "sm:ml-0" : "sm:mr-0"} sm:ml-44 sm:mr-44 ml-8`}
             >
               {/* Flex container for image and text */}
               <div className="flex items-center space-x-6">
@@ -58,10 +62,10 @@ const Education = () => {
                 {/* Degree, School Name, and Date */}
                 <div className="flex flex-col justify-between">
                   <div>
-                    <h3 className="text-xl sm:text-xl font-semibold text-white">
+                    <h3 className={`text-xl sm:text-xl font-semibold ${isDark ? 'text-white' : 'text-gray-900'}`}>
                       {edu.degree}
                     </h3>
-                    <h4 className="text-md sm:text-sm text-gray-300">
+                    <h4 className={`text-md sm:text-sm ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
                       {edu.school}
                     </h4>
                   </div>
@@ -70,8 +74,8 @@ const Education = () => {
                 </div>
               </div>
 
-              <p className="mt-4 text-gray-400 font-bold">Grade: {edu.grade}</p>
-              <p className="mt-4 text-gray-400">{edu.desc}</p>
+              <p className={`mt-4 font-bold ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>Grade: {edu.grade}</p>
+              <p className={`mt-4 ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>{edu.desc}</p>
             </div>
           </div>
         ))}

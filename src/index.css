@@ -12,15 +12,99 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Theme transition for smooth switching */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark theme (default) */
+:root {
+  --bg-primary: #050414;
+  --bg-secondary: #0d081f;
+  --bg-card: #111827;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --accent: #8245ec;
+  --accent-hover: #9333ea;
+  --border-color: #374151;
+  --shadow-color: rgba(130, 69, 236, 0.3);
+  --grid-color: #4f4f4f2e;
+}
+
+/* Light theme */
+.light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --border-color: #e2e8f0;
+  --shadow-color: rgba(124, 58, 237, 0.15);
+  --grid-color: #e2e8f020;
+}
+
+/* Theme-aware utility classes */
 @layer utilities {
-    .clip-path-custom {
-      clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 95%, 0 100%);
-    }
-    .clip-path-custom-2 {
-        clip-path: polygon(0 0, 100% 0, 100% 98%, 25% 95%, 0 100%);
-      }
-    .clip-path-custom-3 {
-        clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 96%, 0 100%);
-      }
+  .bg-theme {
+    background-color: var(--bg-primary);
   }
+  
+  .bg-theme-secondary {
+    background-color: var(--bg-secondary);
+  }
+  
+  .bg-theme-card {
+    background-color: var(--bg-card);
+  }
+  
+  .text-theme {
+    color: var(--text-primary);
+  }
+  
+  .text-theme-secondary {
+    color: var(--text-secondary);
+  }
+  
+  .text-theme-muted {
+    color: var(--text-muted);
+  }
+  
+  .border-theme {
+    border-color: var(--border-color);
+  }
+  
+  .accent-theme {
+    color: var(--accent);
+  }
+  
+  .bg-accent-theme {
+    background-color: var(--accent);
+  }
+  
+  .shadow-theme {
+    box-shadow: 0 0 20px 1px var(--shadow-color);
+  }
+
+  .clip-path-custom {
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 95%, 0 100%);
+  }
+  
+  .clip-path-custom-2 {
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 25% 95%, 0 100%);
+  }
+  
+  .clip-path-custom-3 {
+    clip-path: polygon(0 0, 100% 0, 100% 98%, 75% 96%, 0 100%);
+  }
+}
+
+/* Skills gradient for light theme */
+.light .bg-skills-gradient {
+  background: linear-gradient(38.73deg, rgba(124, 58, 237, 0.08) 0%, rgba(124, 58, 237, 0) 50%), 
+              linear-gradient(141.27deg, rgba(59, 130, 246, 0) 50%, rgba(59, 130, 246, 0.08) 100%);
+}
   

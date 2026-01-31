@@ -1,11 +1,11 @@
 // components/BlurBlob.jsx
-import React from 'react';
 import PropTypes from 'prop-types';
+import { useTheme } from '../context/ThemeContext';
 
-const BlurBlob = ({ position, size }) => {
-  // Destructure position and size with default values
-  const { top, left } = position
-  const { width, height } = size 
+const BlurBlob = ({ position = { top: '50%', left: '50%' }, size = { width: '30%', height: '30%' } }) => {
+  const { isDark } = useTheme();
+  const { top, left } = position;
+  const { width, height } = size;
 
   return (
     <div
@@ -19,7 +19,9 @@ const BlurBlob = ({ position, size }) => {
       }}
     >
       <div
-        className="w-full h-full bg-purple-500 rounded-full opacity-20 blur-3xl animate-blob"
+        className={`w-full h-full rounded-full blur-3xl animate-blob transition-opacity duration-300 ${
+          isDark ? 'bg-purple-500 opacity-20' : 'bg-purple-400 opacity-10'
+        }`}
       ></div>
     </div>
   );
@@ -28,12 +30,12 @@ const BlurBlob = ({ position, size }) => {
 // Define prop types
 BlurBlob.propTypes = {
   position: PropTypes.shape({
-    top: PropTypes.string,
-    left: PropTypes.string,
+    top: PropTypes.string.isRequired,
+    left: PropTypes.string.isRequired,
   }),
   size: PropTypes.shape({
-    width: PropTypes.string,
-    height: PropTypes.string,
+    width: PropTypes.string.isRequired,
+    height: PropTypes.string.isRequired,
   }),
 };
 

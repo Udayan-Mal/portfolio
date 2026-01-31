@@ -1,7 +1,9 @@
-import React from "react";
 import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaYoutube } from "react-icons/fa";
+import { useTheme } from "../../context/ThemeContext";
 
 const Footer = () => {
+  const { isDark } = useTheme();
+  
   // Smooth scroll function
   const handleScroll = (sectionId) => {
     const section = document.getElementById(sectionId);
@@ -11,10 +13,10 @@ const Footer = () => {
   };
 
   return (
-    <footer className="text-white py-8 px-[12vw] md:px-[7vw] lg:px-[20vw]">
+    <footer className={`py-8 px-[12vw] md:px-[7vw] lg:px-[20vw] ${isDark ? 'text-white' : 'text-gray-900'}`}>
       <div className="container mx-auto text-center">
         {/* Name / Logo */}
-  <h2 className="text-xl font-semibold text-purple-500">Udayan Mal</h2>
+        <h2 className="text-xl font-semibold text-purple-500">Udayan Mal</h2>
 
         {/* Navigation Links - Responsive */}
         <nav className="flex flex-wrap justify-center space-x-4 sm:space-x-6 mt-4">
@@ -22,13 +24,13 @@ const Footer = () => {
             { name: "About", id: "about" },
             { name: "Skills", id: "skills" },
             { name: "Experience", id: "experience" },
-            { name: "Projects", id: "projects" },
+            { name: "Projects", id: "work" },
             { name: "Education", id: "education" },
           ].map((item, index) => (
             <button
               key={index}
               onClick={() => handleScroll(item.id)}
-              className="hover:text-purple-500 text-sm sm:text-base my-1"
+              className={`hover:text-purple-500 text-sm sm:text-base my-1 transition-colors ${isDark ? 'text-gray-300' : 'text-gray-600'}`}
             >
               {item.name}
             </button>
@@ -49,7 +51,7 @@ const Footer = () => {
               href={item.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xl hover:text-purple-500 transition-transform transform hover:scale-110"
+              className={`text-xl hover:text-purple-500 transition-all transform hover:scale-110 ${isDark ? 'text-gray-300' : 'text-gray-600'}`}
             >
               {item.icon}
             </a>
@@ -57,7 +59,7 @@ const Footer = () => {
         </div>
 
         {/* Copyright Text */}
-        <p className="text-sm text-gray-400 mt-6">
+        <p className={`text-sm mt-6 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
           © 2025 Udayan Mal. All rights reserved.
         </p>
       </div>

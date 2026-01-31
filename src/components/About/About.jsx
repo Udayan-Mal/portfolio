@@ -1,9 +1,10 @@
-import React from 'react';
 import ReactTypingEffect from 'react-typing-effect';
 import Tilt from 'react-parallax-tilt';
 import profileImage from '../../assets/profile2.png';
+import { useTheme } from '../../context/ThemeContext';
 
 const About = () => {
+  const { isDark } = useTheme();
   // Updated resume link
   const driveFileId = '18dgI2B5N0n6_7mij-1do-mAmiv4R_MPp';
   const viewUrl = `https://drive.google.com/file/d/${driveFileId}/view?usp=sharing`;
@@ -18,16 +19,16 @@ const About = () => {
         {/* Left Side */}
         <div className="md:w-1/2 text-center md:text-left mt-8 md:mt-0">
           {/* Greeting */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2 leading-tight">
+          <h1 className={`text-3xl sm:text-4xl md:text-5xl font-bold mb-2 leading-tight ${isDark ? 'text-white' : 'text-gray-900'}`}>
             Hi, I am
           </h1>
           {/* Name */}
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 leading-tight">
+          <h2 className={`text-4xl sm:text-5xl md:text-6xl font-bold mb-4 leading-tight ${isDark ? 'text-white' : 'text-gray-900'}`}>
             Udayan Mal
           </h2>
           {/* Skills Heading with Typing Effect */}
           <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-4 text-[#8245ec] leading-tight">
-            <span className="text-white">I am a </span>
+            <span className={isDark ? 'text-white' : 'text-gray-900'}>I am a </span>
             <ReactTypingEffect
               text={[
                 'Fullstack Developer',
@@ -45,14 +46,14 @@ const About = () => {
             />
           </h3>
           {/* About Me Paragraph */}
-          <p className="text-base sm:text-lg md:text-lg text-gray-400 mb-10 mt-8 leading-relaxed">
-          I'm a final-year Computer Science student at Guru Nanak Institute of Technology, exploring tech through hands-on projects, open-source contributions, and internships. I thrive on turning complex problems into elegant, user-friendly solutions and have built AI-powered tools like a finance tracker that simplifies budgeting and a resume builder that saves hours of work.
+          <p className={`text-base sm:text-lg md:text-lg mb-10 mt-8 leading-relaxed ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+          I&apos;m a final-year Computer Science student at Guru Nanak Institute of Technology, exploring tech through hands-on projects, open-source contributions, and internships. I thrive on turning complex problems into elegant, user-friendly solutions and have built AI-powered tools like a finance tracker that simplifies budgeting and a resume builder that saves hours of work.
 
-My passion extends beyond code to connecting with people and building communities. I've represented premier fests like IIT Bombay’s Mood Indigo and IIT Delhi’s Rendezvous as a campus ambassador, honing my skills in leadership and collaborative outreach.
+My passion extends beyond code to connecting with people and building communities. I&apos;ve represented premier fests like IIT Bombay&apos;s Mood Indigo and IIT Delhi&apos;s Rendezvous as a campus ambassador, honing my skills in leadership and collaborative outreach.
 
 I further challenge myself by contributing to open source with GirlScript Summer of Code, publishing research on Ant Colony Optimization, and competing as a finalist at the Smart Bengal Hackathon 2024.
 
-I'm not just looking for a job; I'm seeking a team where I can learn, grow, and build technology that creates a real impact.
+I&apos;m not just looking for a job; I&apos;m seeking a team where I can learn, grow, and build technology that creates a real impact.
 
           </p>
           {/* Resume Buttons */}
@@ -62,7 +63,7 @@ I'm not just looking for a job; I'm seeking a team where I can learn, grow, and 
               className="inline-block text-white py-3 px-8 rounded-full text-lg font-bold transition duration-300 transform hover:scale-105"
               style={{
                 background: 'linear-gradient(90deg, #8245ec, #a855f7)',
-                boxShadow: '0 0 2px #8245ec, 0 0 2px #8245ec, 0 0 40px #8245ec',
+                boxShadow: isDark ? '0 0 2px #8245ec, 0 0 2px #8245ec, 0 0 40px #8245ec' : '0 0 2px #8245ec, 0 0 10px #8245ec',
               }}
             >
               DOWNLOAD CV
@@ -71,7 +72,7 @@ I'm not just looking for a job; I'm seeking a team where I can learn, grow, and 
               href={viewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block text-white py-3 px-8 rounded-full text-lg font-bold transition duration-300 bg-gray-800 hover:bg-purple-800"
+              className={`inline-block py-3 px-8 rounded-full text-lg font-bold transition duration-300 ${isDark ? 'text-white bg-gray-800 hover:bg-purple-800' : 'text-gray-900 bg-gray-200 hover:bg-purple-200'}`}
             >
               VIEW CV
             </a>
